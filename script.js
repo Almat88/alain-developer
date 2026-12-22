@@ -49,4 +49,25 @@ function calculateDiscount(price) {
   }
 }
 console.log(calculateDiscount(800));
-console.log(calculateDiscount(1500))
+console.log(calculateDiscount(1500));
+
+const btn = document.querySelector("#calcBtn")
+btn.addEventListener("click", function (){
+  const price = Number(document.querySelector("#priceInput").value);
+  const dep = price / 2;
+  document.querySelector("#result").textContent =
+  "Deposit to start: $" + dep;
+});
+function calculateDeposit(price) {
+  return price * 0.5
+}
+const priceInput = document.querySelector("#priceInput");
+const calcBtn = document.querySelector("#calcBtn");
+const result = document.querySelector("#result");
+
+calcBtn.addEventListener("click", function () {
+  const price = Number(priceInput.value);
+  const deposit = calculateDeposit(price);
+  const balance = price - deposit;
+  result.textContent = "Deposit 50%: " + deposit + " | Remaining balance: 50%: " + balance;
+});
